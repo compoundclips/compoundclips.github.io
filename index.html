@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compound Clips — Short-form for finance & business creators</title>
-<meta name="description" content="We turn finance and business creators' long YouTube videos and podcasts into 30+ hand-edited Shorts, Reels and TikToks a month, and post them for you.">
-<meta property="og:title" content="Compound Clips — your long videos, compounding daily">
-<meta property="og:description" content="Hand-edited daily Shorts, Reels and TikToks from your long-form. Free 1-week trial.">
+<title>Compound — AI systems that answer, follow up and book for you</title>
+<meta name="description" content="Compound is an AI implementation agency. We set up AI that replies to every lead in under 60 seconds, follows up until they book, answers calls and turns your videos into daily content. Live in 14 days.">
+<meta property="og:title" content="Compound — AI systems for growing businesses">
+<meta property="og:description" content="AI that answers your leads in seconds, follows up until they book and runs your content. Free AI Growth Scan.">
 <meta property="og:image" content="media/split84.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -108,7 +108,7 @@ h2 .serif{color:var(--acc)}
 .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px;align-items:stretch}
 .price{padding:30px;border:1px solid var(--line);border-radius:22px;background:var(--card);display:flex;flex-direction:column}
 .price.best{background:linear-gradient(180deg,rgba(79,240,166,.12),rgba(79,240,166,.02) 60%),var(--card);border-color:rgba(79,240,166,.45);position:relative}
-.price.best:after{content:"Most picked";position:absolute;top:-12px;right:22px;background:var(--acc);color:var(--ink);font:700 12px "Inter Tight";padding:5px 11px;border-radius:999px}
+.price.best:after{content:"Flagship";position:absolute;top:-12px;right:22px;background:var(--acc);color:var(--ink);font:700 12px "Inter Tight";padding:5px 11px;border-radius:999px}
 .price h3{font-size:18px}
 .price .amt{font-size:50px;font-weight:800;letter-spacing:-.045em;margin:12px 0 2px}
 .price .amt small{font-size:17px;color:var(--mute);font-weight:500;letter-spacing:0}
@@ -232,59 +232,116 @@ nav.open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}nav.
  footer .legal a{margin-left:0}
 }
 .mob{display:none}@media(max-width:900px){.dsk{display:none}.mob{display:inline}}
+
+/* AI pivot */
+.flow{position:relative;max-width:460px;margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 40px 80px -20px rgba(0,0,0,.8)}
+.flow .fh{display:flex;justify-content:space-between;color:var(--mute);margin-bottom:16px}
+.flow .fh b{color:var(--acc)}
+.msg{max-width:86%;padding:12px 15px;border-radius:18px;font-size:15px;margin:10px 0;opacity:0;transform:translateY(8px);animation:mIn .5s forwards}
+.msg small{display:block;font-size:11px;color:var(--mute);margin-top:4px}
+.msg.in{background:#1a2227;border-bottom-left-radius:6px}
+.msg.out{background:rgba(79,240,166,.13);border:1px solid rgba(79,240,166,.35);margin-left:auto;border-bottom-right-radius:6px}
+.msg.sys{max-width:100%;background:transparent;border:1px dashed #2a343b;color:var(--mute);font-size:13px;text-align:center}
+.msg.sys b{color:var(--acc)}
+.flow .m1{animation-delay:.4s}.flow .m2{animation-delay:1.6s}.flow .m3{animation-delay:2.8s}.flow .m4{animation-delay:3.9s}.flow .m5{animation-delay:5s}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--acc);animation:tp 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes mIn{to{opacity:1;transform:none}}@keyframes tp{50%{opacity:.25}}
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.svc{padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.svc.hot{border-color:rgba(79,240,166,.45);background:linear-gradient(180deg,rgba(79,240,166,.1),rgba(79,240,166,.01) 60%),var(--card)}
+.svc .ic{width:44px;height:44px;border-radius:14px;background:rgba(79,240,166,.1);color:var(--acc);display:grid;place-items:center;font-size:21px}
+.svc h3{font-size:20px;letter-spacing:-.02em}
+.svc p{color:var(--mute);font-size:15px;flex:1}
+.svc .pr{font-size:14px;color:var(--text)}.svc .pr b{color:var(--acc)}
+.svc a{font-size:14px;color:var(--acc);text-decoration:none;font-weight:600}
+.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.pain div{padding:26px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.pain b{display:block;font-size:46px;letter-spacing:-.04em;color:var(--acc);line-height:1.05}
+.pain span{color:var(--mute);font-size:15px}
+.src{color:#5f6b69;font-size:12px;margin-top:14px}
+@media(max-width:900px){.svcs,.pain{grid-template-columns:1fr}.flow{margin:10px auto 0}}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <a class="logo" href="#"><svg viewBox="0 0 400 400" fill="none"><rect width="400" height="400" rx="96" fill="#4ff0a6"/><path d="M262 120 A110 110 0 1 0 262 280" stroke="#04140c" stroke-width="34" stroke-linecap="round"/><path d="M236 165 A50 50 0 1 0 236 235" stroke="#04140c" stroke-width="26" stroke-linecap="round"/><path d="M250 178 L286 200 L250 222Z" fill="#04140c"/></svg>Compound&nbsp;Clips</a>
-  <div class="links"><a href="#onevideo">Examples</a><a href="#work">Work</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
-  <div class="navr"><a class="btn sm" href="#contact" data-plan="Free 1-week trial">Free 1-week trial</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+  <a class="logo" href="#"><svg viewBox="0 0 400 400" fill="none"><rect width="400" height="400" rx="96" fill="#4ff0a6"/><path d="M262 120 A110 110 0 1 0 262 280" stroke="#04140c" stroke-width="34" stroke-linecap="round"/><path d="M236 165 A50 50 0 1 0 236 235" stroke="#04140c" stroke-width="26" stroke-linecap="round"/><path d="M250 178 L286 200 L250 222Z" fill="#04140c"/></svg>Compound</a>
+  <div class="links"><a href="#services">Services</a><a href="#how">How it works</a><a href="#content">Content Engine</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+  <div class="navr"><a class="btn sm" href="#contact" data-plan="Free AI Growth Scan">Free AI Growth Scan</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
 </div></nav>
 
 <header class="hero">
   <div class="glow"></div>
   <div class="wrap">
     <div>
-      <div class="tag mono"><i></i>Short-form agency for finance & business creators</div>
-      <h1>Your long videos, <span class="serif">compounding</span> into daily short-form.</h1>
-      <p class="lead">You film one YouTube video or podcast. We turn it into a week of hand-edited Shorts, Reels and TikToks, post them for you, and send you the numbers every week.</p>
+      <div class="tag mono"><i></i>AI implementation agency</div>
+      <h1>AI that answers, follows up and books, <span class="serif">while you sleep.</span></h1>
+      <p class="lead">Compound sets up AI systems inside your business: every lead gets a reply in under a minute, follow-ups run until they book, calls get answered and your videos become daily content. Live in 14 days. You own all of it.</p>
       <div class="row">
-        <a class="btn" href="#contact" data-plan="Free 1-week trial">Start the free 1-week trial →</a>
-        <a class="btn ghost" href="#work">See the work</a>
+        <a class="btn" href="#contact" data-plan="Free AI Growth Scan">Get your free AI Growth Scan →</a>
+        <a class="btn ghost" href="#services">See what we build</a>
       </div>
-      <p class="note">7 clips free, posted on your accounts. No contract, no card.</p>
+      <p class="note">We test how fast your business answers a new lead and show you 3 automations we'd set up. Free, no call needed.</p>
     </div>
-    <div class="phones">
-      <div class="phone p1"><video src="media/finance.mp4" poster="media/finance.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="lbl">Finance creator</span></div>
-      <div class="phone p2"><video src="media/split84.mp4" poster="media/split84.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="lbl">Raw take → our edit</span></div>
-      <div class="phone p3"><video src="media/pod.mp4" poster="media/pod.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="lbl">Podcast clip</span></div>
+    <div class="flow" aria-hidden="true">
+      <div class="fh mono"><span>New lead · website form</span><b>● live</b></div>
+      <div class="msg in m1">Hi, do you have anything free on Saturday? Need a quote for 3 rooms.<small>Fri 23:47</small></div>
+      <div class="msg out m2">Hi Sara! Yes, Saturday 10:00 or 14:30 are open. A 3-room quote takes about 20 minutes. Which time suits you?<small>Fri 23:47 · AI reply in 28 s</small></div>
+      <div class="msg in m3">14:30 please<small>Fri 23:49</small></div>
+      <div class="msg out m4">Booked ✓ Saturday 14:30. I've sent a calendar invite and a reminder for the morning.<small>Fri 23:49</small></div>
+      <div class="msg sys m5"><b>→ CRM updated · owner notified on WhatsApp</b> · follow-up set for Sat 09:00</div>
     </div>
   </div>
   <div class="strip"><div class="wrap">
-    <div class="stat"><b>1 → 7+</b><span>clips from every long video</span></div>
-    <div class="stat"><b>30 / mo</b><span>posted daily on TikTok, Reels & Shorts</span></div>
-    <div class="stat"><b>100%</b><span>hand-edited in After Effects</span></div>
-    <div class="stat"><b>Weekly</b><span>report: views, followers, what's next</span></div>
+    <div class="stat"><b>&lt; 60 s</b><span>reply to every lead, day or night</span></div>
+    <div class="stat"><b>24/7</b><span>leads, DMs, email and calls covered</span></div>
+    <div class="stat"><b>14 days</b><span>from free scan to live system</span></div>
+    <div class="stat"><b>You own it</b><span>your accounts, your data, no lock-in</span></div>
   </div></div>
 </header>
 
 <section id="why"><div class="wrap">
-  <div class="kicker mono reveal">Not just cutting</div>
-  <h2 class="reveal">Anyone can chop a video. We pick the moment a stranger <span class="serif">can't scroll past.</span></h2>
-  <div class="ba">
-    <div class="phone reveal"><video src="media/split84.mp4" poster="media/split84.jpg" muted loop playsinline autoplay preload="none"></video><span class="lbl">Top: what you film · Bottom: what we post</span></div>
-    <div class="list">
-      <div class="item reveal"><div class="ic">1</div><div><h3>Moment picking</h3><p>We read the whole transcript and pull the 30–60 s parts that stand on their own: one idea, one payoff.</p></div></div>
-      <div class="item reveal"><div class="ic">2</div><div><h3>A hook in the first 2 seconds</h3><p>Cold open on the strongest line, a title that makes a stranger stop, no slow intros.</p></div></div>
-      <div class="item reveal"><div class="ic">3</div><div><h3>Clean, invisible editing</h3><p>No cuts in the middle of a word, eyes locked across jump cuts, captions timed to every word, light graphics for numbers and charts.</p></div></div>
-      <div class="item reveal"><div class="ic">4</div><div><h3>Packaging and posting</h3><p>Cover frame, caption, hashtags, posted at the right time every day on your own accounts.</p></div></div>
-      <div class="item reveal"><div class="ic">5</div><div><h3>Weekly numbers</h3><p>What got views, what brought followers and profile visits, and what we'll make more of next week.</p></div></div>
-    </div>
+  <div class="kicker mono reveal">The problem</div>
+  <h2 class="reveal">Most leads go cold <span class="serif">before anyone answers.</span></h2>
+  <div class="pain">
+    <div class="reveal"><b>100×</b><span>more likely to reach a lead when you reply within 5 minutes instead of 30.</span></div>
+    <div class="reveal"><b>~5%</b><span>of companies actually reply to a new web lead within 5 minutes.</span></div>
+    <div class="reveal"><b>Nights &amp; weekends</b><span>are when your team is off and your leads are still scrolling, asking and buying.</span></div>
+  </div>
+  <p class="src reveal">Sources: InsideSales.com / Oldroyd Lead Response Management study; Drift and other response-time benchmarks.</p>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="kicker mono reveal">Services</div>
+  <h2 class="reveal">One agency. <span class="serif">Every repetitive job, automated.</span></h2>
+  <div class="svcs">
+    <div class="svc hot reveal"><div class="ic">⚡</div><h3>AI Lead Responder</h3><p>Every lead from your website, Instagram DMs, email or ads gets a personal reply in under 60 seconds. It answers from your own FAQ, qualifies, books into your calendar, follows up on day 1, 3 and 7, and pings you on WhatsApp.</p><div class="pr">From <b>$1,500</b> setup + $297/mo</div><a href="#contact" data-plan="AI Lead Responder">Get a lead test →</a></div>
+    <div class="svc reveal"><div class="ic">☎</div><h3>AI Receptionist</h3><p>A natural-sounding AI voice answers your phone 24/7, books appointments, handles FAQs and texts you a summary of every call. No more missed calls after hours.</p><div class="pr">From <b>$297</b>/mo · 14-day trial</div><a href="#contact" data-plan="AI Receptionist">Hear a demo →</a></div>
+    <div class="svc reveal"><div class="ic">▶</div><h3>AI Content Engine</h3><p>Your long videos and podcasts turned into 30 hand-finished Shorts, Reels and TikToks a month, with hooks, captions and posting. AI finds the moments, editors make them good.</p><div class="pr"><b>$999</b>/mo · 30 clips</div><a href="#content">See the work →</a></div>
+    <div class="svc reveal"><div class="ic">✉</div><h3>AI Inbox &amp; Admin</h3><p>Email sorted and replies drafted in your voice, invoice and payment reminders sent, and one weekly report with the numbers that matter.</p><div class="pr">From <b>$1,000</b> setup + $197/mo</div><a href="#contact" data-plan="AI Inbox & Admin">Ask about it →</a></div>
+    <div class="svc reveal"><div class="ic">◆</div><h3>Custom AI systems</h3><p>An internal assistant trained on your documents, AI agents for sales or support, and CRM and operations automations built around how you already work.</p><div class="pr">From <b>$3,000</b></div><a href="#contact" data-plan="Custom AI system">Tell us the job →</a></div>
+    <div class="svc reveal"><div class="ic">↗</div><h3>Growth Partner</h3><p>After your first system is live, we keep it running, improve it every month and add a new automation each month. Your business keeps compounding.</p><div class="pr">From <b>$1,500</b>/mo</div><a href="#contact" data-plan="Growth Partner">Talk to us →</a></div>
   </div>
 </div></section>
 
-<section id="onevideo"><div class="wrap">
+<section id="how"><div class="wrap">
+  <div class="kicker mono reveal">How it works</div>
+  <h2 class="reveal">From free scan to live system <span class="serif">in 14 days.</span></h2>
+  <div class="steps">
+    <div class="step reveal"><div class="n">01</div><h3>Free AI Growth Scan</h3><p>We test your lead flow like a real customer would, time the reply, and map where hours and leads are leaking.</p></div>
+    <div class="step reveal"><div class="n">02</div><h3>Your plan</h3><p>3 automations ranked by money saved or made, with a fixed price for each. No hourly billing surprises.</p></div>
+    <div class="step reveal"><div class="n">03</div><h3>We build and test</h3><p>Built on your own accounts, trained on your FAQ and tone, tested with dozens of fake leads before anything goes live.</p></div>
+    <div class="step reveal"><div class="n">04</div><h3>Live, measured, improved</h3><p>A weekly report: leads answered, reply time, bookings. Then we keep improving it.</p></div>
+  </div>
+</div></section>
+
+<section id="content" style="padding-bottom:0"><div class="wrap">
+  <div class="kicker mono reveal">AI Content Engine</div>
+  <h2 class="reveal">Your long videos, <span class="serif">compounding</span> into daily short-form.</h2>
+  <p class="lead reveal" style="color:var(--mute);max-width:640px;margin-top:16px">For creators, coaches and founders who film. AI scans every minute for the moments; our editors turn them into clips a stranger can't scroll past.</p>
+</div></section>
+
+<section id="onevideo" style="padding-top:40px"><div class="wrap">
   <div class="kicker mono reveal">One video in → clips out</div>
   <h2 class="reveal">We watch the whole thing. <span class="serif">You get the moments.</span></h2>
   <p class="lead reveal" style="color:var(--mute);max-width:640px;margin-top:16px">One upload from a finance YouTuber, one business podcast episode. Every long video hides a week of clips. Here's where these came from.</p>
@@ -303,7 +360,7 @@ nav.open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}nav.
 
 <section id="work" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
   <div class="kicker mono reveal">Work</div>
-  <h2 class="reveal">Built for creators who <span class="serif">talk for a living.</span></h2>
+  <h2 class="reveal">Clips we've made for <span class="serif">people who talk for a living.</span></h2>
   <p class="sub reveal"><span class="dsk">Hover to preview, click to watch with sound.</span><span class="mob">Tap any clip to watch with sound.</span></p>
   <div class="chips">
     <button class="chip on" data-f="all">All</button>
@@ -318,66 +375,50 @@ nav.open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}nav.
   <div class="grid" id="grid"></div>
 </div></section>
 
-<section id="how"><div class="wrap">
-  <div class="kicker mono reveal">How it works</div>
-  <h2 class="reveal">You keep making long videos. <span class="serif">We handle the rest.</span></h2>
-  <div class="steps">
-    <div class="step reveal"><div class="n">01</div><h3>Send your channel</h3><p>We watch your latest videos and pick a plan for your niche and audience.</p></div>
-    <div class="step reveal"><div class="n">02</div><h3>We find the moments</h3><p>Every new long video gives us 7+ clips. You can approve each one, or let us run it.</p></div>
-    <div class="step reveal"><div class="n">03</div><h3>We edit and post daily</h3><p>Scheduled on your own TikTok, Instagram and YouTube through official tools. We never ask for passwords.</p></div>
-    <div class="step reveal"><div class="n">04</div><h3>You get the report</h3><p>Every week: views, followers, profile visits, and the next moves.</p></div>
-  </div>
-</div></section>
-
 <section id="pricing" style="padding-top:20px"><div class="wrap">
   <div class="kicker mono reveal">Pricing</div>
-  <h2 class="reveal">Try it free for a week. <span class="serif">Then pick a plan.</span></h2>
+  <h2 class="reveal">Start free. <span class="serif">Pay for what makes you money.</span></h2>
   <div class="prices">
-    <div class="price reveal" id="trial"><h3>Free trial</h3><div class="amt">$0</div><div class="per">1 week · 7 clips</div>
-      <ul><li>1 clip a day for 7 days</li><li>Posted on your accounts with your OK</li><li>You keep every clip</li><li>No contract, no card</li></ul>
-      <a class="btn ghost" href="#contact" data-plan="Free 1-week trial">Start the trial</a></div>
-    <div class="price best reveal"><h3>Daily</h3><div class="amt">$999<small>/mo</small></div><div class="per">30 clips · 1 a day</div>
-      <ul><li>30 hand-edited clips a month</li><li>TikTok, Reels and Shorts</li><li>Hooks, captions, cover frames</li><li>Posting + weekly report</li></ul>
-      <a class="btn" href="#contact" data-plan="Daily — $999/mo">Get started</a></div>
-    <div class="price reveal"><h3>Growth</h3><div class="amt">$1,799<small>/mo</small></div><div class="per">60 clips · 2 a day</div>
-      <ul><li>60 hand-edited clips a month</li><li>Everything in Daily</li><li>Graphics for numbers and charts</li><li>Monthly strategy call</li></ul>
-      <a class="btn ghost" href="#contact" data-plan="Growth — $1,799/mo">Talk to us</a></div>
+    <div class="price reveal"><h3>AI Growth Scan</h3><div class="amt">$0</div><div class="per">Recorded video or 20-min call</div>
+      <ul><li>We test your reply time as a real lead</li><li>Where leads and hours leak</li><li>3 automations with fixed prices</li><li>Yours to keep, no obligation</li></ul>
+      <a class="btn ghost" href="#contact" data-plan="Free AI Growth Scan">Get the free scan</a></div>
+    <div class="price best reveal"><h3>AI Lead Responder</h3><div class="amt">$1,500<small> setup</small></div><div class="per">+ $297/mo · live in 14 days</div>
+      <ul><li>Website, DM and email leads answered in &lt; 60 s</li><li>Qualifies and books into your calendar</li><li>Follow-ups until they book</li><li>CRM log + WhatsApp alerts + weekly report</li></ul>
+      <a class="btn" href="#contact" data-plan="AI Lead Responder">Get started</a></div>
+    <div class="price reveal"><h3>AI Content Engine</h3><div class="amt">$999<small>/mo</small></div><div class="per">30 clips · 1 a day · 1-week free trial</div>
+      <ul><li>30 hand-finished clips a month</li><li>TikTok, Reels and Shorts</li><li>Hooks, captions, cover frames</li><li>Posting + weekly report</li></ul>
+      <a class="btn ghost" href="#contact" data-plan="AI Content Engine — free week">Start the free week</a></div>
   </div>
-  <p class="note" style="text-align:center;margin-top:22px">Monthly, cancel with 2 weeks' notice. Need more than 60 clips or long-form editing too? <a href="#contact" data-plan="Custom plan">Ask for a custom plan.</a></p>
+  <p class="note" style="text-align:center;margin-top:22px"><b style="color:var(--acc)">Founding offer:</b> our first 3 Lead Responder clients get 50% off setup and a 30-day money-back guarantee, in exchange for an honest case study. <a href="#contact" data-plan="AI Lead Responder">Claim a spot.</a><br>Monthly plans, cancel with 2 weeks' notice. Tool costs (AI, phone minutes) at cost, no markup.</p>
 </div></section>
 
 <section id="faq" style="padding-top:40px"><div class="wrap">
   <div class="kicker mono reveal">FAQ</div>
   <h2 class="reveal">Questions</h2>
   <div class="faq">
-    <details><summary>Do you need my passwords?</summary><p>No. You give us access through official tools: YouTube channel permissions, Meta Business Suite for Instagram, or a scheduler like Metricool that you connect yourself. You can remove us any time.</p></details>
-    <details><summary>Do I have to approve every clip?</summary><p>Your choice. In the first week most creators approve each clip; after that we usually post on a schedule and you see everything in the weekly report.</p></details>
-    <details><summary>Who edits the clips? Is it AI?</summary><p>Real editors, by hand in After Effects. We use tools for transcripts and to find moments faster, but every cut, caption and graphic is checked by a person before it goes out.</p></details>
-    <details><summary>What do you need from me?</summary><p>Nothing new. Keep posting your long videos or podcasts. If you have raw files we use them for better quality; if not, we work from your uploads.</p></details>
-    <details><summary>What happens after the free week?</summary><p>You see the clips and the numbers, then decide. If you continue, the Daily plan starts at $999/month. If not, you keep the 7 clips.</p></details>
-    <details><summary>Can you do a separate clips page?</summary><p>Yes, if you want one (for example @yourname.clips). You create or co-own it, so the page stays yours.</p></details>
+    <details><summary>What does "AI implementation" actually mean?</summary><p>We connect AI to the tools you already use (website forms, Instagram, email, calendar, phone, CRM) so the repetitive work happens on its own: replying, qualifying, booking, following up, reporting. You don't learn any software. We build it, test it and run it.</p></details>
+    <details><summary>Will it sound like a robot?</summary><p>No. It's trained on your FAQ, prices and tone, and we test it with dozens of fake leads before launch. Anything it's unsure about goes straight to you instead of being guessed.</p></details>
+    <details><summary>Do you need my passwords?</summary><p>No. You invite us as a user on your own accounts (Google, Meta, your CRM), and you can remove us any time. Everything is built on your accounts, so you own it.</p></details>
+    <details><summary>What's in the free AI Growth Scan?</summary><p>We send an enquiry to your business the way a new customer would, time the reply, and record a short video showing where leads and hours leak plus 3 automations we'd build, each with a fixed price. You keep it even if you never hire us.</p></details>
+    <details><summary>How long does it take and what does it cost to run?</summary><p>Most systems are live in 14 days. The monthly fee covers hosting, monitoring and improvements; AI and phone-minute costs are passed on at cost, usually a few dollars to a few tens of dollars a month.</p></details>
+    <details><summary>What about my customers' data?</summary><p>It stays in your accounts. We follow GDPR and only use the data to run your system. See our <a href="privacy.html">Privacy Policy</a>.</p></details>
+    <details><summary>Is the Content Engine edited by AI?</summary><p>AI finds the moments and drafts the captions; real editors do every cut, caption and graphic by hand in After Effects and check it before it goes out.</p></details>
   </div>
 </div></section>
 
 <section class="cta" id="contact"><div class="wrap">
   <div class="kicker mono reveal">Contact</div>
-  <h2 class="reveal">Your next long video is <span class="serif">7 clips</span> you're not posting yet.</h2>
-  <p class="lead reveal" style="margin:18px auto 0;max-width:620px;color:var(--mute)">Send us your channel. We reply within 24 hours with 2–3 moments we'd clip first. No call needed.</p>
-  <form class="cform reveal" id="cform" action="https://formsubmit.co/mikydoeseditz@gmail.com" method="POST" novalidate>
-    <input type="hidden" name="_subject" value="New Compound Clips enquiry">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
+  <h2 class="reveal">How many leads went cold <span class="serif">this week?</span></h2>
+  <p class="lead reveal" style="margin:18px auto 0;max-width:620px;color:var(--mute)">Tell us about your business. Within 24 hours we send your free AI Growth Scan: how fast you answer a new lead, and 3 automations we'd set up first.</p>
+  <form class="cform reveal" id="cform" action="https://docs.google.com/forms/d/e/1FAIpQLSd5xEGS3pST6m7Yrnz16vM7w7R_2R42sCw0eV8OVKJtEhlDVQ/formResponse" method="POST" novalidate>
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
     <div class="f2">
-      <label>Your name<input name="name" required autocomplete="name" placeholder="Alex Morgan"></label>
-      <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@channel.com"></label>
+      <label>Your name<input name="entry.136184965" required autocomplete="name" placeholder="Alex Morgan"></label>
+      <label>Email<input name="entry.1579793498" type="email" required autocomplete="email" placeholder="you@business.com"></label>
     </div>
-    <label>Channel or podcast link<input name="channel" required placeholder="youtube.com/@yourchannel"></label>
-    <div class="f2">
-      <label>What are you interested in?<select name="plan" id="plan"><option>Free 1-week trial</option><option>Daily — $999/mo</option><option>Growth — $1,799/mo</option><option>Custom plan</option><option>Just a question</option></select></label>
-      <label>How often do you post long-form?<select name="frequency"><option>Weekly</option><option>2+ times a week</option><option>A few times a month</option><option>Podcast / livestream</option></select></label>
-    </div>
-    <label><span>Anything we should know? <em>(optional)</em></span><textarea name="message" rows="4" placeholder="Goals, platforms you post on, what's worked so far…"></textarea></label>
+    <label>Business website, Instagram or channel<input name="entry.1289384826" required placeholder="yourbusiness.com or @yourbusiness"></label>
+    <label>What are you interested in?<select name="entry.973173280" id="plan"><option>Free AI Growth Scan</option><option>AI Lead Responder</option><option>AI Receptionist</option><option>AI Content Engine — free week</option><option>AI Inbox & Admin</option><option>Custom AI system</option><option>Growth Partner</option><option>Just a question</option></select></label>
+    <label><span>What eats most of your time right now? <em>(optional)</em></span><textarea name="entry.1955027330" rows="4" placeholder="e.g. replying to DMs at night, chasing leads, posting content, admin emails…"></textarea></label>
     <label class="chk"><input type="checkbox" name="agree" required><span>I agree to the <a href="privacy.html" target="_blank">Privacy Policy</a>.</span></label>
     <button class="btn" type="submit" id="csend">Send →</button>
     <p class="fmsg" id="fmsg" role="status"></p>
@@ -385,10 +426,10 @@ nav.open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}nav.
   <p class="note">Prefer email? <a href="mailto:mikydoeseditz@gmail.com">mikydoeseditz@gmail.com</a> · <a href="https://www.instagram.com/compoundclips.agency/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/compound_clips" target="_blank" rel="noopener">X</a></p>
 </div></section>
 
-<a class="mcta" href="#contact" data-plan="Free 1-week trial">Start the free trial →</a>
+<a class="mcta" href="#contact" data-plan="Free AI Growth Scan">Get your free AI Growth Scan →</a>
 <button class="totop" aria-label="Back to top">↑</button>
 
-<footer><div class="wrap"><span>© 2027 Compound Clips</span><span class="legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds & cancellation</a><a href="copyright.html">Copyright & takedowns</a></span></div></footer>
+<footer><div class="wrap"><span>© 2027 Compound · AI systems</span><span class="legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds & cancellation</a><a href="copyright.html">Copyright & takedowns</a></span></div></footer>
 
 <div class="lb" id="lb"><button class="x" aria-label="Close">×</button><video id="lbv" controls playsinline></video><div class="cap" id="lbc"></div></div>
 
@@ -445,16 +486,16 @@ document.querySelectorAll('.links a').forEach(a=>a.onclick=()=>nv.classList.remo
 const mc=document.querySelector('.mcta'),tt=document.querySelector('.totop'),ct=document.getElementById('contact');
 addEventListener('scroll',()=>{const y=scrollY,r=ct.getBoundingClientRect();mc.classList.toggle('on',y>600&&r.top>innerHeight);tt.classList.toggle('on',y>1200)},{passive:true});
 tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
-// contact form (FormSubmit AJAX)
+// contact form → Google Forms (no-cors)
 const cf=document.getElementById('cform'),fm=document.getElementById('fmsg'),cs=document.getElementById('csend');
 cf.addEventListener('submit',async e=>{e.preventDefault();fm.className='fmsg';fm.textContent='';
  let ok=true;cf.querySelectorAll('[required]').forEach(i=>{const v=i.type==='checkbox'?i.checked:i.value.trim()&&(i.type!=='email'||/^\S+@\S+\.\S+$/.test(i.value));i.classList.toggle('bad',!v);if(!v)ok=false});
  if(!ok){fm.className='fmsg err';fm.textContent='Please fill in the highlighted fields.';return}
  if(cf._honey.value)return;
  cs.disabled=true;cs.textContent='Sending…';
- try{const r=await fetch(cf.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Accept':'application/json'},body:new FormData(cf)});
-  const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw 0;
-  cf.classList.add('done');fm.className='fmsg ok';fm.textContent="Thanks! We got it and will reply within 24 hours.";
+ const fd=new FormData(cf);fd.delete('_honey');fd.delete('agree');
+ try{await fetch(cf.action,{method:'POST',mode:'no-cors',body:fd});
+  cf.classList.add('done');fm.className='fmsg ok';fm.textContent="Thanks! We got it. Your free AI Growth Scan arrives within 24 hours.";
  }catch(_){cs.disabled=false;cs.textContent='Send →';fm.className='fmsg err';fm.innerHTML='Something went wrong. Please email us at <a href="mailto:mikydoeseditz@gmail.com">mikydoeseditz@gmail.com</a>.'}
 });
 cf.querySelectorAll('input,select,textarea').forEach(i=>i.addEventListener('input',()=>i.classList.remove('bad')));
