@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Compound × Toby Newbatt · AI plan</title>
+<link rel="icon" href="/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090b;--bg2:#0d1114;--card:#11161a;--line:#1e262c;--text:#eef3f1;--mute:#8d9a98;--acc:#4ff0a6;--acc2:#c8ff6b;--ink:#04140c}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font:17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:hidden}
+.w{max-width:980px;margin:0 auto;padding:0 22px}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-weight:700;letter-spacing:-.03em;line-height:1.02}
+h1{font-size:clamp(40px,7vw,78px)}h2{font-size:clamp(30px,4.6vw,48px);margin:10px 0 18px}
+em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--acc)}
+section{padding:90px 0;border-top:1px solid var(--line)}
+.hero{min-height:92vh;display:flex;align-items:center;border:0;position:relative;overflow:hidden}
+.glow{position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:800px;max-height:800px;background:radial-gradient(circle,rgba(79,240,166,.16),transparent 60%);filter:blur(20px);animation:float 9s ease-in-out infinite;pointer-events:none}
+@keyframes float{50%{transform:translate(-40px,40px) scale(1.08)}}
+.sub{color:var(--mute);font-size:20px;max-width:640px;margin-top:22px}
+.chip{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:6px 14px;margin-bottom:26px;background:var(--bg2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.35}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:40px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.stat b{display:block;font-size:44px;letter-spacing:-.03em;color:var(--acc)}.stat span{color:var(--mute);font-size:15px}
+.big{font-size:clamp(22px,3vw,30px);line-height:1.35;max-width:820px}.big mark{background:none;color:var(--acc2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;position:relative;overflow:hidden}
+.card .n{font-family:"JetBrains Mono";color:var(--acc);font-size:13px}.card h3{font-size:22px;margin:10px 0 8px;letter-spacing:-.02em}
+.card p{color:var(--mute);font-size:15.5px}.card .save{margin-top:16px;font-weight:600;color:var(--text)}
+.card:first-child{border-color:rgba(79,240,166,.5);box-shadow:0 0 0 1px rgba(79,240,166,.15),0 20px 60px -30px rgba(79,240,166,.5)}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,240px));gap:14px}
+.clips video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:1px solid var(--line);background:#000}
+.tl{position:relative;padding-left:34px}.tl:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .bar{position:absolute;left:9px;top:6px;width:2px;height:0;background:var(--acc);transition:height 1.6s ease}
+.step{position:relative;margin-bottom:26px}.step:before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.step b{display:block;font-size:19px}.step span{color:var(--mute);font-size:15.5px}
+.price{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:linear-gradient(135deg,#0f1a15,#0b0f12);border:1px solid rgba(79,240,166,.4);border-radius:24px;padding:30px}
+.price .amt{font-size:46px;font-weight:800;letter-spacing:-.03em}.price s{color:var(--mute);font-size:22px;margin-right:8px}
+.btn{display:inline-block;background:var(--acc);color:var(--ink);font-weight:700;padding:16px 26px;border-radius:14px;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}
+ul.inc{list-style:none;margin-top:14px}ul.inc li{padding:5px 0 5px 26px;position:relative;color:var(--mute)}ul.inc li:before{content:"✓";position:absolute;left:0;color:var(--acc)}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;max-height:620px;overflow:auto;font-size:15px}.demo h3{font-size:30px;color:var(--acc);margin-bottom:6px}.demo h4{font-size:18px;margin:22px 0 8px}.demo p,.demo li{color:var(--mute);margin:6px 0}.demo ul{padding-left:20px}.demo b{color:var(--text)}.demo table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.demo td,.demo th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;color:var(--mute)}.demo th{color:var(--text)}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.r{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.r.in{opacity:1;transform:none}
+.word{display:inline-block;opacity:0;transform:translateY(.5em);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}@keyframes up{to{opacity:1;transform:none}}
+@media(max-width:640px){section{padding:64px 0}.price{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r,.word{opacity:1;transform:none}}
+</style></head><body>
+<header class="hero"><div class="glow"></div><div class="w">
+ <div class="chip"><span class="dot"></span><span class="mono">Prepared for Toby Newbatt · January 2027</span></div>
+ <h1 id="h1">Your videos get <em>100k+ views.</em> Your Shorts tab is empty.</h1>
+ <p class="sub">Your recent videos pull 100k to 160k views each, but the channel has no YouTube Shorts yet, the feed where new investors find channels like yours every day.</p>
+ <div class="stats"><div class="stat"><b data-count="160" data-pre="" data-suf="k">0</b><span>views on &#x27;The Stock Market Crash Isn&#x27;t Over&#x27;</span></div><div class="stat"><b data-count="8" data-pre="" data-suf="">0</b><span>recent long videos, 10-20 min each</span></div><div class="stat"><b data-count="0" data-pre="" data-suf="">0</b><span>YouTube Shorts on the channel (Jan 1 check)</span></div></div>
+</div></header>
+<section><div class="w r"><div class="mono">What we found</div><h2>The real <em>bottleneck</em></h2><p class="big">It isn&#x27;t the content. <mark>Every great 15-minute video only reaches people who already found you.</mark> Clips put your best 30 seconds in front of new people daily and send them back to the full video.</p></div></section>
+<section><div class="w"><div class="mono r">The plan</div><h2 class="r">3 systems, <em>in this order</em></h2><div class="grid"><div class="card"><div class="n">01</div><h3>AI Content Engine</h3><p>30 hand-finished clips a month from your videos: strongest moment first, bold captions, full-screen vertical, posting plan.</p><div class="save">A daily discovery feed from work you already did</div></div><div class="card"><div class="n">02</div><h3>Comment &amp; DM agent</h3><p>Replies to comments and DMs asking for your portfolio, tools or links, in your voice, within a minute.</p><div class="save">No viewer question left hanging</div></div><div class="card"><div class="n">03</div><h3>Weekly results loop</h3><p>Every clip&#x27;s views and follows logged after 48 hours, and the hooks that work get used more.</p><div class="save">Clips get better every week</div></div></div></div></section>
+<section><div class="w"><div class="mono r">Made for you</div><h2 class="r">A clip from <em>your own video</em></h2><div class="clips r"><video src="01_Toby_EvenGod_DCA.mp4" muted loop playsinline preload="metadata" controls></video></div><p style="color:var(--mute);margin-top:14px;font-size:14px">Samples we made from your public video to show the style. Not posted anywhere.</p></div></section>
+<section><div class="w"><div class="mono r">Timeline</div><h2 class="r">Live in <em>14 days</em></h2><div class="tl r"><div class="bar"></div><div class="step"><b>Days 1-3 · Style</b><span>We agree hooks, caption style and which videos to mine first.</span></div><div class="step"><b>Days 4-10 · Free week</b><span>One clip a day for a free first week, with a report on views and follows.</span></div><div class="step"><b>Day 11+ · Daily</b><span>30 clips a month and a weekly report.</span></div></div></div></section>
+<section><div class="w r"><div class="mono">Investment</div><h2>Founding <em>client</em> price</h2>
+ <div class="price"><div><div class="amt">$999/mo · first week free</div><ul class="inc"><li>30 clips a month (1 a day)</li><li>Shorts, Reels and TikTok formats</li><li>Hooks, captions, cover frames</li><li>Weekly results report</li></ul></div>
+ <div><a class="btn" href="https://compoundclips.github.io/#contact">Start the free week</a><p style="color:var(--mute);font-size:14px;margin-top:10px;max-width:240px">Cancel any time with 2 weeks&#x27; notice.</p></div></div></div></section>
+<footer><div class="w">Compound · AI systems for teams · <a href="https://compoundclips.github.io" style="color:var(--acc)">compoundclips.github.io</a> · This page was made for Toby Newbatt only.</div></footer>
+<script>
+const h=document.getElementById('h1');h.innerHTML=h.innerHTML.split(/(<em>.*?<\/em>|\s+)/).filter(Boolean).map((t,i)=>/^\s+$/.test(t)?t:`<span class="word" style="animation-delay:${i*45}ms">${t}</span>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+ e.target.querySelectorAll('[data-count]').forEach(c=>{const to=+c.dataset.count,s=performance.now();(function f(n){const p=Math.min(1,(n-s)/1400),v=Math.round(to*(1-Math.pow(1-p,3)));c.textContent=(c.dataset.pre||'')+v.toLocaleString()+(c.dataset.suf||'');if(p<1)requestAnimationFrame(f)})(s)});
+ const b=e.target.querySelector('.bar');if(b)b.style.height='calc(100% - 12px)';}),{threshold:.2});
+document.querySelectorAll('.r,.stats').forEach(el=>io.observe(el));
+document.querySelectorAll('.card').forEach((c,i)=>{c.classList.add('r');c.style.transitionDelay=i*120+'ms';io.observe(c)});
+</script></body></html>
