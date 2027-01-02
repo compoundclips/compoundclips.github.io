@@ -186,7 +186,7 @@ nav.open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}nav.
  nav.open .links{display:flex;position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;background:rgba(7,9,11,.97);border-bottom:1px solid var(--line);padding:8px 24px 18px}
  nav.open .links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--text)}
  .cform{padding:22px}.cform .f2{grid-template-columns:1fr}
- .mcta{display:block;position:fixed;left:16px;right:16px;bottom:14px;z-index:45;text-align:center;background:var(--acc);color:var(--ink);font-weight:800;padding:15px;border-radius:999px;text-decoration:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.7);transform:translateY(120%);transition:transform .3s}
+ .mcta{display:block;position:fixed;left:16px;right:16px;bottom:14px;z-index:45;text-align:center;background:var(--acc);color:var(--ink);font-weight:800;padding:15px;border-radius:999px;text-decoration:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.7);transform:translateY(170%);transition:transform .3s}
  .mcta.on{transform:none}
  .totop{bottom:80px}
 }
@@ -276,23 +276,39 @@ h2.reveal{opacity:1;transform:none}
 .svc:before,.mini:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(79,240,166,.11),transparent 70%)}
 .svc:hover:before,.mini:hover:before{opacity:1}
 
-.os{padding:0;height:340vh;position:relative}
-.os .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
-.os .wrap{width:100%;display:grid;grid-template-columns:1fr 1.15fr;gap:50px;align-items:center}
-.os .caps{position:relative;min-height:330px}
-.os .cap{position:absolute;inset:0;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s}
-.os .cap.on{opacity:1;transform:none}
-.os .cap h2{font-size:clamp(32px,3.9vw,50px)}
-.os .dots{display:flex;gap:8px;margin-top:10px}.os .dots i{width:26px;height:3px;border-radius:3px;background:#26313a;transition:background .3s}.os .dots i.on{background:var(--acc)}
-.stage{position:relative;height:min(560px,68vh)}
-.stage svg.ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.stage .ln line{stroke:var(--acc);stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:.55}
-.hub{position:absolute;left:50%;top:50%;width:150px;margin:-75px 0 0 -75px;height:150px;border-radius:36px;background:var(--acc);color:var(--ink);display:grid;place-items:center;align-content:center;gap:4px;text-align:center;font-weight:700;font-size:15px;line-height:1.2;box-shadow:0 0 90px rgba(79,240,166,.35)}
-.hub svg{width:58px;height:58px}
-.nd{position:absolute;width:178px;margin:-44px 0 0 -89px;padding:13px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);will-change:transform,left,top;transition:border-color .4s,background .4s}
-.nd b{display:block;font-size:15px}.nd span{display:block;color:var(--mute);font-size:13px;line-height:1.35}
-.nd .b{display:none;color:var(--acc)}
-.stage.sync .nd{border-color:rgba(79,240,166,.5);background:#0f1a17}.stage.sync .nd .a{display:none}.stage.sync .nd .b{display:block}
+.os{padding:0;height:420vh;position:relative}
+.os .pin{position:sticky;top:0;height:100vh;height:100svh;padding-top:66px;display:flex;align-items:center;overflow:hidden}
+.os .wrap{width:100%;display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.os .caps{display:grid}
+.os .cap{grid-area:1/1;opacity:0;transform:translateY(22px);transition:opacity .35s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.os .cap.on{opacity:1;transform:none;transition-delay:.12s}
+.os .cap.past{transform:translateY(-22px)}
+.os .cap h2{font-size:clamp(34px,4vw,54px)}
+.os .dots{display:flex;gap:8px;margin-top:34px}.os .dots i{width:34px;height:3px;border-radius:3px;background:#26313a;overflow:hidden}.os .dots i:after{content:"";display:block;height:100%;background:var(--acc);transform:scaleX(var(--f,0));transform-origin:0 0}
+.stage{--qh:58px;--dy:74px;--dh:206px;--ch:118px;--g:12px;position:relative;height:calc(var(--dy) + var(--dh) + 2*var(--ch) + 2*var(--g))}
+.stage>div{position:absolute;transition:transform .8s cubic-bezier(.3,1.15,.4,1),opacity .45s,border-color .4s,background .4s}
+.ask{left:0;right:0;top:0;height:var(--qh);display:flex;align-items:center;gap:12px;padding:0 18px;border-radius:16px;background:#1a2227;font-size:16px}
+.ask span{color:var(--mute);font-size:13px;flex:none}
+.doc{left:0;right:0;top:var(--dy);height:var(--dh);padding:18px 22px;border-radius:20px;background:#eef3f1;color:var(--ink);opacity:0;transform:translateY(190px) scale(.9);z-index:3}
+.doc h4{display:flex;align-items:center;gap:10px;font-size:17px;letter-spacing:-.01em;margin-bottom:8px}.doc h4 svg{width:26px;height:26px;border-radius:7px;flex:none}
+.doc p{font-size:15px;line-height:1.3;padding:5px 0 5px 24px;position:relative;opacity:0;transform:translateX(-10px);transition:opacity .4s,transform .5s}
+.doc p:before{content:"✓";position:absolute;left:2px;font-weight:800;color:#0a8a55}
+.doc p.new{background:#bff5da;border-radius:8px;margin-top:3px}.doc p.new:before{content:"+"}
+.s1 .doc{opacity:1;transform:translateY(64px) scale(1.03)}.s2 .doc,.s3 .doc{opacity:1;transform:none}
+.s1 .doc p:not(.new),.s2 .doc p:not(.new),.s3 .doc p{opacity:1;transform:none}
+.s1 .doc p:nth-of-type(1){transition-delay:.35s}.s1 .doc p:nth-of-type(2){transition-delay:.6s}.s1 .doc p:nth-of-type(3){transition-delay:.85s}.s3 .doc p.new{transition-delay:.15s}
+.doc:after{content:"+ add what you learn";position:absolute;left:22px;right:22px;bottom:18px;height:34px;border:1px dashed #a9bab3;border-radius:8px;color:#5d6f68;font-size:14px;line-height:32px;padding-left:12px;transition:opacity .3s}.s3 .doc:after{opacity:0}
+.an .x{font-size:16px;color:#dfe7e4}.s0 .an{background:#151c20;border-color:#2b363d}
+.an{width:calc(50% - var(--g)/2);height:var(--ch);padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-size:15px;line-height:1.38}
+.an b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.an div{display:grid}.an span{grid-area:1/1;transition:opacity .35s}.an .y{opacity:0}.an em{font-style:normal;color:var(--acc);opacity:0;transition:opacity .4s .5s}
+.an:nth-child(odd){left:0}.an:nth-child(even){right:0}
+.an:nth-child(3),.an:nth-child(4){top:calc(var(--dy) + var(--dh) + var(--g))}.an:nth-child(5),.an:nth-child(6){top:calc(var(--dy) + var(--dh) + var(--ch) + 2*var(--g))}
+.s0 .an:nth-child(3){transform:translate(2%,-178px) rotate(-4deg)}.s0 .an:nth-child(4){transform:translate(-3%,-128px) rotate(3deg)}.s0 .an:nth-child(5){transform:translate(5%,-112px) rotate(3deg)}.s0 .an:nth-child(6){transform:translate(-1%,-62px) rotate(-4deg)}
+.s1 .an{opacity:0}.s1 .an:nth-child(odd){transform:translate(50%,-150px) scale(.5)}.s1 .an:nth-child(even){transform:translate(-50%,-150px) scale(.5)}
+.s2 .an,.s3 .an{border-color:rgba(79,240,166,.5);background:#0f1a17}.s2 .an b,.s3 .an b{color:var(--acc)}
+.s2 .an .x,.s3 .an .x{opacity:0}.s2 .an .y,.s3 .an .y,.s3 .an em{opacity:1}
+.s2 .an:nth-child(4),.s3 .an:nth-child(4){transition-delay:.07s}.s2 .an:nth-child(5),.s3 .an:nth-child(5){transition-delay:.14s}.s2 .an:nth-child(6),.s3 .an:nth-child(6){transition-delay:.21s}
 
 .scanrow{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:46px;padding:24px 30px;border:1px solid var(--line);border-radius:22px;background:var(--bg2)}
 .scanrow b{font-size:20px;letter-spacing:-.02em}.scanrow b em{font-style:normal;color:var(--acc)}.scanrow p{color:var(--mute);font-size:15px;max-width:620px;margin-top:3px}
@@ -306,25 +322,27 @@ h2.reveal{opacity:1;transform:none}
 .mini a{color:var(--acc);font-weight:600;font-size:14px;text-decoration:none;position:relative}
 .found{margin-top:34px;padding:22px 30px;border-radius:22px;border:1px dashed rgba(79,240,166,.45);font-size:16px;color:var(--mute)}.found b{color:var(--text)}.found a{color:var(--acc)}
 
-#founder .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:70px;align-items:center}
-.story p{color:#c3cdca;font-size:19px;line-height:1.6;max-width:620px;margin-top:18px}
+.fgrid{display:grid;grid-template-columns:.82fr 1.18fr;gap:70px;align-items:center}
+.fpic{border-radius:28px;overflow:hidden;border:1px solid var(--line);aspect-ratio:5/6;background:#0d1314}.fpic img{width:100%;height:100%;object-fit:cover;display:block}
+.story p{color:#c3cdca;font-size:19px;line-height:1.6;max-width:600px;margin-top:18px}
 .sign{margin-top:28px;display:flex;align-items:center;gap:16px}.sign .serif{font-size:46px;line-height:1;color:var(--acc)}.sign span:last-child{color:var(--mute);font-size:14px;line-height:1.4}
-.mine{border:1px solid var(--line);border-radius:24px;background:var(--card);padding:28px}
-.mine h3{font-size:18px;margin-bottom:8px}
-.mine li{list-style:none;display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--mute)}.mine li b{color:var(--text);display:block}
-.mine li i{flex:none;width:22px;height:22px;border-radius:50%;margin-top:2px;background:rgba(79,240,166,.14);color:var(--acc);display:grid;place-items:center;font:700 12px "Inter Tight"}
 
 @media(max-width:1060px){.minis{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){
- .os{height:300vh}.os .wrap{grid-template-columns:1fr;gap:8px}.os .pin{padding-top:66px}.os .caps{min-height:185px}.os .cap .sub{font-size:16px;margin-top:10px}.os .cap h2{font-size:31px}
- .stage{height:min(390px,46vh)}.nd{width:110px;margin:-30px 0 0 -55px;padding:8px 9px}.nd b{font-size:13px}.nd span{font-size:11.5px}
- .hub{width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:22px;font-size:10px}.hub svg{width:32px;height:32px}
- .prices.two,.minis,#founder .wrap{grid-template-columns:1fr}#founder .wrap{gap:36px}
+.os{height:380vh}.os .wrap{grid-template-columns:1fr;gap:14px}.os .cap .sub{font-size:15px;line-height:1.45;margin-top:8px}.os .cap h2{font-size:27px}.os .dots{margin-top:12px}.os .dots i{width:26px}
+ .stage{--qh:42px;--dy:50px;--dh:146px;--ch:102px;--g:8px}.ask{font-size:13px;padding:0 12px;gap:8px;border-radius:13px}.ask span{font-size:11.5px}
+ .doc{padding:11px 14px;border-radius:16px}.doc h4{font-size:14px;margin-bottom:3px}.doc h4 svg{width:20px;height:20px}.doc p{font-size:12.5px;padding:3px 0 3px 20px}
+ .doc:after{left:14px;right:14px;bottom:10px;height:25px;line-height:23px;font-size:12px}.an .x{font-size:13px}
+ .an{padding:10px 11px;font-size:12.5px;line-height:1.32;border-radius:14px}.an b{font-size:11.5px;margin-bottom:2px}
+ .s0 .an:nth-child(3){transform:translate(1%,-132px) rotate(-3deg)}.s0 .an:nth-child(4){transform:translate(-2%,-98px) rotate(3deg)}.s0 .an:nth-child(5){transform:translate(3%,-92px) rotate(2deg)}.s0 .an:nth-child(6){transform:translate(-1%,-58px) rotate(-3deg)}
+ .s1 .doc{transform:translateY(48px) scale(1.02)}
+ .prices.two,.minis,.fgrid{grid-template-columns:1fr}.fgrid{gap:30px}
  .scanrow{flex-direction:column;align-items:flex-start}.story p{font-size:17px}.flow{min-height:440px}
 }
+@media(max-width:900px) and (max-height:640px){.stage{--qh:0px;--dy:0px}.ask{display:none}.os .cap .sub{display:none}.os .cap h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}
- .os{height:auto;padding:80px 0}.os .pin{position:static;height:auto}
+ .os{height:auto;padding:80px 0}.os .pin{position:static;height:auto;padding:0}
 }
 </style>
 </head>
@@ -377,13 +395,18 @@ h2.reveal{opacity:1;transform:none}
 
 <section class="os" id="team"><div class="pin"><div class="wrap">
   <div><div class="caps">
-    <div class="cap on"><h2>Five people. <span class="serif">Five different AIs.</span></h2><p class="sub">Everyone on your team has their own prompts, so the quality depends on who did the work.</p></div>
-    <div class="cap"><h2>We write down <span class="serif">how your best work gets done.</span></h2><p class="sub">One playbook for each repeating task, with real examples and a check before anything goes out.</p></div>
-    <div class="cap"><h2>Now everyone's AI <span class="serif">works your way.</span></h2><p class="sub">The same quality, whoever asks. Your team uses it from Slack, and it lives in your own GitHub.</p></div>
-  </div><div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
-  <div class="stage" aria-hidden="true"><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="50" x2="50" y2="50"/><line x1="50" y1="50" x2="50" y2="50"/><line x1="50" y1="50" x2="50" y2="50"/><line x1="50" y1="50" x2="50" y2="50"/><line x1="50" y1="50" x2="50" y2="50"/></svg>
-    <div class="hub"><svg viewBox="90 80 220 240" fill="none"><path d="M262 120 A110 110 0 1 0 262 280" stroke="#04140c" stroke-width="34" stroke-linecap="round"/><path d="M236 165 A50 50 0 1 0 236 235" stroke="#04140c" stroke-width="26" stroke-linecap="round"/><path d="M250 178 L286 200 L250 222Z" fill="#04140c"/></svg>Your playbooks</div>
-    <div class="nd"><b>Owner</b><span class="a">Keeps it all in their head</span><span class="b">✓ Sees every result</span></div><div class="nd"><b>Sales</b><span class="a">Own ChatGPT prompts</span><span class="b">✓ Same offer, same tone</span></div><div class="nd"><b>Editor</b><span class="a">Guesses the style</span><span class="b">✓ Same style every time</span></div><div class="nd"><b>Writer</b><span class="a">Starts from zero</span><span class="b">✓ Starts from your best work</span></div><div class="nd"><b>Support</b><span class="a">Copies old answers</span><span class="b">✓ Answers from your facts</span></div>
+    <div class="cap on"><h2>One question. <span class="serif">Four different answers.</span></h2><p class="sub">Each person on your team does it their own way, and so does their AI.</p></div>
+    <div class="cap"><h2>We write down <span class="serif">how your best person does it.</span></h2><p class="sub">A short playbook for each task that repeats. Your words, your prices, your rules.</p></div>
+    <div class="cap"><h2>Now everyone's AI <span class="serif">gives the same answer.</span></h2><p class="sub">The owner, sales and the new hire all work from the same playbook.</p></div>
+    <div class="cap"><h2>One person learns something. <span class="serif">Everyone gets better.</span></h2><p class="sub">Add one line to the playbook and the whole team uses it from then on.</p></div>
+  </div><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+  <div class="stage s0" aria-hidden="true">
+    <div class="ask"><span>Example</span>Sara: "How much is setup?"</div>
+    <div class="doc"><h4><svg viewBox="0 0 400 400" fill="none"><rect width="400" height="400" rx="96" fill="#4ff0a6"/><path d="M262 120 A110 110 0 1 0 262 280" stroke="#04140c" stroke-width="34" stroke-linecap="round"/><path d="M236 165 A50 50 0 1 0 236 235" stroke="#04140c" stroke-width="26" stroke-linecap="round"/><path d="M250 178 L286 200 L250 222Z" fill="#04140c"/></svg>Playbook: price questions</h4><p>Say hi and use their name</p><p>Give the real price: $1,200</p><p>Offer two days to start</p><p class="new">New: say that training is included</p></div>
+    <div class="an"><b>Owner</b><div><span class="x">Depends. I'll call you later.</span><span class="y">Hi Sara! Setup is $1,200. Tuesday or Thursday to start? <em>Training is included.</em></span></div></div>
+    <div class="an"><b>Sales</b><div><span class="x">Around $900? Let me check.</span><span class="y">Hi Sara! Setup is $1,200. Tuesday or Thursday to start? <em>Training is included.</em></span></div></div>
+    <div class="an"><b>Support</b><div><span class="x">Hi!! Prices start from $1,500.</span><span class="y">Hi Sara! Setup is $1,200. Tuesday or Thursday to start? <em>Training is included.</em></span></div></div>
+    <div class="an"><b>New hire</b><div><span class="x">Sorry, I started on Monday.</span><span class="y">Hi Sara! Setup is $1,200. Tuesday or Thursday to start? <em>Training is included.</em></span></div></div>
   </div>
 </div></div></section>
 
@@ -476,21 +499,16 @@ h2.reveal{opacity:1;transform:none}
   <p class="note">Prices in USD. Monthly plans, cancel with 2 weeks' notice. Tool costs (AI, phone minutes) at cost, no markup.</p>
 </div></section>
 
-<section id="founder"><div class="wrap">
+<section id="founder"><div class="wrap fgrid">
+  <div class="fpic reveal"><img src="media/founder.webp" width="1000" height="1200" loading="lazy" alt="Miky, founder of Compound"></div>
   <div class="story">
     <div class="kicker mono reveal">Founder</div>
-    <h2 class="reveal">I run my own agency <span class="serif">on what I sell.</span></h2>
-    <p class="reveal">I started as a video editor, cutting clips by hand in After Effects. Then I began building with AI: first a receptionist that answers the phone, then a system that replies to new leads, then a coach that scores sales calls.</p>
-    <p class="reveal">Today Compound itself runs this way. AI does the repetitive work from written playbooks, and I check what goes out. That is the same setup I build for you.</p>
-    <p class="reveal">You work with me directly. And if AI isn't the right fix for your problem, I'll tell you.</p>
+    <h2 class="reveal">I tested AI on my own work. <span class="serif">Then I built Compound.</span></h2>
+    <p class="reveal">I come from video editing. When I saw people using AI to make their work easier and their workflows faster, I decided to test it on my own everyday tasks. The same work took me a lot less effort, and I got more done.</p>
+    <p class="reveal">Then I started looking at businesses. So many of them have huge potential and still haven't put AI to work. They lose customers because nobody replied in time, and hours to work that repeats every day.</p>
+    <p class="reveal">That's why I started Compound: to put AI inside those businesses, so they can take on more work and win more customers. You work with me directly.</p>
     <div class="sign reveal"><span class="serif">Miky</span><span>Founder, Compound<br>North Macedonia, working worldwide</span></div>
   </div>
-  <div class="mine reveal"><h3>How Compound runs every day</h3><ul>
-    <li><i>1</i><span><b>Every repeating task has a playbook</b>Steps, examples and what "done" means.</span></li>
-    <li><i>2</i><span><b>AI does the work and checks it</b>Names, facts and prices are checked before use.</span></li>
-    <li><i>3</i><span><b>I approve replies to people</b>Conversations stay human.</span></li>
-    <li><i>4</i><span><b>Results land in Slack</b>What we learn goes back into the playbook.</span></li>
-  </ul></div>
 </div></section>
 
 <section id="faq" style="padding-top:40px"><div class="wrap">
@@ -619,16 +637,12 @@ function show(n){fi=n;clearTimeout(tm);tb.forEach((b,i)=>{b.classList.toggle('on
  fm2.innerHTML=FX[n][1].map(([c,t,x],i)=>`<div class="msg ${c}" style="animation-delay:${.25+i*1.15}s">${t}${x?`<small>${x}</small>`:''}</div>`).join('');
  if(!calm)tm=setTimeout(()=>show((n+1)%FX.length),9000)}
 tb.forEach((b,i)=>b.onclick=()=>show(i));show(0);
-// team scene follows the scroll
-const os=document.getElementById('team'),st=os.querySelector('.stage'),nd=[...st.querySelectorAll('.nd')],ln=[...st.querySelectorAll('line')],cp=[...os.querySelectorAll('.cap')],dt=[...os.querySelectorAll('.dots i')],hb=st.querySelector('.hub'),br=document.querySelector('.bar');
-const A=[[24,13,-7],[80,20,6],[16,55,5],[86,66,-6],[42,88,4]],B=[[50,9,0],[85,36,0],[74,89,0],[26,89,0],[15,36,0]];
-if(innerWidth<=900){A[2][0]=14;B[1][1]=B[4][1]=27}
-const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+// team story: the scroll picks the step, each step animates on its own
+const os=document.getElementById('team'),st=os.querySelector('.stage'),cp=[...os.querySelectorAll('.cap')],dt=[...os.querySelectorAll('.dots i')],br=document.querySelector('.bar');let step=-1;
 function scene(){const H=document.documentElement;br.style.transform=`scaleX(${scrollY/Math.max(1,H.scrollHeight-innerHeight)})`;
- const q=os.getBoundingClientRect(),p=calm?1:cl(-q.top/Math.max(1,q.height-innerHeight)),h=ez(cl((p-.2)/.25)),m=ez(cl((p-.45)/.3));
- hb.style.transform=`scale(${.6+.4*h})`;hb.style.opacity=h;
- nd.forEach((n,i)=>{const k=j=>A[i][j]+(B[i][j]-A[i][j])*m,x=k(0),y=k(1);n.style.left=x+'%';n.style.top=y+'%';n.style.transform=`rotate(${k(2)}deg)`;const l=ln[i],d=cl((m-.3)/.7);l.setAttribute('x2',50+(x-50)*d);l.setAttribute('y2',50+(y-50)*d);l.style.opacity=d*.55});
- st.classList.toggle('sync',m>.85);const c=p<.28?0:p<.66?1:2;cp.forEach((e,i)=>{e.classList.toggle('on',i===c);e.setAttribute('aria-hidden',i!==c)});dt.forEach((e,i)=>e.classList.toggle('on',i<=c))}
+ const q=os.getBoundingClientRect(),p=calm?1:Math.max(0,Math.min(1,-q.top/Math.max(1,q.height-innerHeight))),n=Math.min(3,Math.floor(p*4));
+ dt.forEach((e,i)=>e.style.setProperty('--f',Math.max(0,Math.min(1,p*4-i))));
+ if(n===step)return;step=n;st.className='stage s'+n;cp.forEach((e,i)=>{e.classList.toggle('on',i===n);e.classList.toggle('past',i<n);e.setAttribute('aria-hidden',i!==n)})}
 let tk=false;const rq=()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;scene()})}};addEventListener('scroll',rq,{passive:true});addEventListener('resize',rq);scene();
 // soft light follows the pointer on cards
 document.querySelectorAll('.svc,.mini').forEach(c=>c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-b.left+'px');c.style.setProperty('--my',e.clientY-b.top+'px')}));
