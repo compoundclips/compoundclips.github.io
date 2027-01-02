@@ -16,7 +16,7 @@
 <style>
 :root{--bg:#07090b;--bg2:#0d1114;--card:#11161a;--line:#1e262c;--text:#eef3f1;--mute:#8d9a98;--acc:#4ff0a6;--acc2:#c8ff6b;--ink:#04140c}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
 body{background:var(--bg);color:var(--text);font:17px/1.55 "Inter Tight",-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
@@ -114,7 +114,7 @@ h2 .serif{color:var(--acc)}
 .price .amt small{font-size:17px;color:var(--mute);font-weight:500;letter-spacing:0}
 .price .per{color:var(--mute);font-size:14px}
 .price ul{list-style:none;margin:22px 0 28px;display:grid;gap:10px;font-size:15px;flex:1}
-.price li{display:flex;gap:10px}.price li:before{content:"✓";color:var(--acc);font-weight:800}
+.price .btn{justify-content:center}.price li{display:flex;gap:10px}.price li:before{content:"✓";color:var(--acc);font-weight:800}
 
 /* faq */
 .faq{margin-top:40px;border-top:1px solid var(--line)}
@@ -260,13 +260,80 @@ nav.open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}nav.
 .pain span{color:var(--mute);font-size:15px}
 .src{color:#5f6b69;font-size:12px;margin-top:14px}
 @media(max-width:900px){.svcs,.pain{grid-template-columns:1fr}.flow{margin:10px auto 0}}
+
+/* ---- 2027-01 upgrade: motion, team scene, full pricing, founder ---- */
+.bar{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:0 0;z-index:60}
+.w{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*45ms)}
+.in .w{opacity:1;transform:none}
+h2.reveal{opacity:1;transform:none}
+.flow{min-height:430px;width:100%}
+.ftabs{display:flex;gap:6px;margin-bottom:16px}
+.ftabs button{flex:1;background:transparent;border:0;border-top:2px solid #26313a;color:var(--mute);font:600 13px "Inter Tight",sans-serif;padding:10px 2px 0;text-align:left;cursor:pointer;position:relative}
+.ftabs button.on{color:var(--text)}
+.ftabs button.on:before{content:"";position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--acc);transform-origin:0 0;animation:ft 9s linear both}
+@keyframes ft{from{transform:scaleX(0)}}
+.svc,.price,.mini{position:relative}
+.svc:before,.mini:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(79,240,166,.11),transparent 70%)}
+.svc:hover:before,.mini:hover:before{opacity:1}
+
+.os{padding:0;height:340vh;position:relative}
+.os .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.os .wrap{width:100%;display:grid;grid-template-columns:1fr 1.15fr;gap:50px;align-items:center}
+.os .caps{position:relative;min-height:330px}
+.os .cap{position:absolute;inset:0;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s}
+.os .cap.on{opacity:1;transform:none}
+.os .cap h2{font-size:clamp(32px,3.9vw,50px)}
+.os .dots{display:flex;gap:8px;margin-top:10px}.os .dots i{width:26px;height:3px;border-radius:3px;background:#26313a;transition:background .3s}.os .dots i.on{background:var(--acc)}
+.stage{position:relative;height:min(560px,68vh)}
+.stage svg.ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stage .ln line{stroke:var(--acc);stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:.55}
+.hub{position:absolute;left:50%;top:50%;width:150px;margin:-75px 0 0 -75px;height:150px;border-radius:36px;background:var(--acc);color:var(--ink);display:grid;place-items:center;align-content:center;gap:4px;text-align:center;font-weight:700;font-size:15px;line-height:1.2;box-shadow:0 0 90px rgba(79,240,166,.35)}
+.hub svg{width:58px;height:58px}
+.nd{position:absolute;width:178px;margin:-44px 0 0 -89px;padding:13px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);will-change:transform,left,top;transition:border-color .4s,background .4s}
+.nd b{display:block;font-size:15px}.nd span{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.nd .b{display:none;color:var(--acc)}
+.stage.sync .nd{border-color:rgba(79,240,166,.5);background:#0f1a17}.stage.sync .nd .a{display:none}.stage.sync .nd .b{display:block}
+
+.scanrow{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:46px;padding:24px 30px;border:1px solid var(--line);border-radius:22px;background:var(--bg2)}
+.scanrow b{font-size:20px;letter-spacing:-.02em}.scanrow b em{font-style:normal;color:var(--acc)}.scanrow p{color:var(--mute);font-size:15px;max-width:620px;margin-top:3px}
+.scanrow .btn{flex:none}
+.prices.two{grid-template-columns:repeat(2,1fr);margin-top:18px}
+.subh{font-size:22px;letter-spacing:-.02em;margin:54px 0 0}
+.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.mini{padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--card);display:flex;flex-direction:column}
+.mini h3{font-size:17px;letter-spacing:-.01em}.mini .amt{font-size:33px;font-weight:800;letter-spacing:-.04em;margin:12px 0 0;line-height:1.1}.mini .amt small{font-size:14px;color:var(--mute);font-weight:500;letter-spacing:0}
+.mini .per{color:var(--text);font-size:14px;margin-top:4px}.mini p{color:var(--mute);font-size:14.5px;flex:1;margin:14px 0 18px}
+.mini a{color:var(--acc);font-weight:600;font-size:14px;text-decoration:none;position:relative}
+.found{margin-top:34px;padding:22px 30px;border-radius:22px;border:1px dashed rgba(79,240,166,.45);font-size:16px;color:var(--mute)}.found b{color:var(--text)}.found a{color:var(--acc)}
+
+#founder .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:70px;align-items:center}
+.story p{color:#c3cdca;font-size:19px;line-height:1.6;max-width:620px;margin-top:18px}
+.sign{margin-top:28px;display:flex;align-items:center;gap:16px}.sign .serif{font-size:46px;line-height:1;color:var(--acc)}.sign span:last-child{color:var(--mute);font-size:14px;line-height:1.4}
+.mine{border:1px solid var(--line);border-radius:24px;background:var(--card);padding:28px}
+.mine h3{font-size:18px;margin-bottom:8px}
+.mine li{list-style:none;display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--mute)}.mine li b{color:var(--text);display:block}
+.mine li i{flex:none;width:22px;height:22px;border-radius:50%;margin-top:2px;background:rgba(79,240,166,.14);color:var(--acc);display:grid;place-items:center;font:700 12px "Inter Tight"}
+
+@media(max-width:1060px){.minis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+ .os{height:300vh}.os .wrap{grid-template-columns:1fr;gap:8px}.os .pin{padding-top:66px}.os .caps{min-height:185px}.os .cap .sub{font-size:16px;margin-top:10px}.os .cap h2{font-size:31px}
+ .stage{height:min(390px,46vh)}.nd{width:110px;margin:-30px 0 0 -55px;padding:8px 9px}.nd b{font-size:13px}.nd span{font-size:11.5px}
+ .hub{width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:22px;font-size:10px}.hub svg{width:32px;height:32px}
+ .prices.two,.minis,#founder .wrap{grid-template-columns:1fr}#founder .wrap{gap:36px}
+ .scanrow{flex-direction:column;align-items:flex-start}.story p{font-size:17px}.flow{min-height:440px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}
+ .os{height:auto;padding:80px 0}.os .pin{position:static;height:auto}
+}
 </style>
 </head>
 <body>
+<div class="bar" aria-hidden="true"></div>
 
 <nav><div class="wrap">
   <a class="logo" href="#"><svg viewBox="0 0 400 400" fill="none"><rect width="400" height="400" rx="96" fill="#4ff0a6"/><path d="M262 120 A110 110 0 1 0 262 280" stroke="#04140c" stroke-width="34" stroke-linecap="round"/><path d="M236 165 A50 50 0 1 0 236 235" stroke="#04140c" stroke-width="26" stroke-linecap="round"/><path d="M250 178 L286 200 L250 222Z" fill="#04140c"/></svg>Compound</a>
-  <div class="links"><a href="#services">Services</a><a href="#how">How it works</a><a href="#content">Content Engine</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#services">Services</a><a href="#how">How it works</a><a href="#content">Content Engine</a><a href="#pricing">Pricing</a><a href="#founder">Founder</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
   <div class="navr"><a class="btn sm" href="#contact" data-plan="Free AI Growth Scan">Free AI Growth Scan</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
 </div></nav>
 
@@ -283,13 +350,10 @@ nav.open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}nav.
       </div>
       <p class="note">We test how fast your business answers a new lead and show you 3 automations we'd set up. Free, no call needed.</p>
     </div>
-    <div class="flow" aria-hidden="true">
-      <div class="fh mono"><span>New lead · website form</span><b>● live</b></div>
-      <div class="msg in m1">Hi, do you have anything free on Saturday? Need a quote for 3 rooms.<small>Fri 23:47</small></div>
-      <div class="msg out m2">Hi Sara! Yes, Saturday 10:00 or 14:30 are open. A 3-room quote takes about 20 minutes. Which time suits you?<small>Fri 23:47 · AI reply in 28 s</small></div>
-      <div class="msg in m3">14:30 please<small>Fri 23:49</small></div>
-      <div class="msg out m4">Booked ✓ Saturday 14:30. I've sent a calendar invite and a reminder for the morning.<small>Fri 23:49</small></div>
-      <div class="msg sys m5"><b>→ CRM updated · owner notified on WhatsApp</b> · follow-up set for Sat 09:00</div>
+    <div class="flow">
+      <div class="ftabs" role="tablist" aria-label="Examples"><button role="tab">New lead</button><button role="tab">Your team</button><button role="tab">Your videos</button></div>
+      <div class="fh mono"><span id="ft"></span><b>Example</b></div>
+      <div id="fm"></div>
     </div>
   </div>
   <div class="strip"><div class="wrap">
@@ -311,6 +375,18 @@ nav.open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}nav.
   <p class="src reveal">Sources: InsideSales.com / Oldroyd Lead Response Management study; Drift and other response-time benchmarks.</p>
 </div></section>
 
+<section class="os" id="team"><div class="pin"><div class="wrap">
+  <div><div class="caps">
+    <div class="cap on"><h2>Five people. <span class="serif">Five different AIs.</span></h2><p class="sub">Everyone on your team has their own prompts, so the quality depends on who did the work.</p></div>
+    <div class="cap"><h2>We write down <span class="serif">how your best work gets done.</span></h2><p class="sub">One playbook for each repeating task, with real examples and a check before anything goes out.</p></div>
+    <div class="cap"><h2>Now everyone's AI <span class="serif">works your way.</span></h2><p class="sub">The same quality, whoever asks. Your team uses it from Slack, and it lives in your own GitHub.</p></div>
+  </div><div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
+  <div class="stage" aria-hidden="true"><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="50" x2="50" y2="50"/><line x1="50" y1="50" x2="50" y2="50"/><line x1="50" y1="50" x2="50" y2="50"/><line x1="50" y1="50" x2="50" y2="50"/><line x1="50" y1="50" x2="50" y2="50"/></svg>
+    <div class="hub"><svg viewBox="90 80 220 240" fill="none"><path d="M262 120 A110 110 0 1 0 262 280" stroke="#04140c" stroke-width="34" stroke-linecap="round"/><path d="M236 165 A50 50 0 1 0 236 235" stroke="#04140c" stroke-width="26" stroke-linecap="round"/><path d="M250 178 L286 200 L250 222Z" fill="#04140c"/></svg>Your playbooks</div>
+    <div class="nd"><b>Owner</b><span class="a">Keeps it all in their head</span><span class="b">✓ Sees every result</span></div><div class="nd"><b>Sales</b><span class="a">Own ChatGPT prompts</span><span class="b">✓ Same offer, same tone</span></div><div class="nd"><b>Editor</b><span class="a">Guesses the style</span><span class="b">✓ Same style every time</span></div><div class="nd"><b>Writer</b><span class="a">Starts from zero</span><span class="b">✓ Starts from your best work</span></div><div class="nd"><b>Support</b><span class="a">Copies old answers</span><span class="b">✓ Answers from your facts</span></div>
+  </div>
+</div></div></section>
+
 <section id="services"><div class="wrap">
   <div class="kicker mono reveal">Services</div>
   <h2 class="reveal">One agency. <span class="serif">Every repetitive job, automated.</span></h2>
@@ -318,8 +394,8 @@ nav.open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}nav.
     <div class="svc hot reveal"><div class="ic">◎</div><h3>AI Team OS</h3><p>One shared AI brain for your whole team. Every recurring task (scripts, clips, emails, DMs, reports) gets one playbook and one skill in your own private GitHub, so everyone's AI does the work your way, not their own way. One front door in Slack. No drift, no "why is mine worse".</p><div class="pr">From <b>$2,500</b> setup + $500/mo</div><a href="#contact" data-plan="AI Team OS">Get a free audit →</a></div>
     <div class="svc reveal"><div class="ic">⚡</div><h3>AI Lead Responder</h3><p>Every lead from your website, Instagram DMs, email or ads gets a personal reply in under 60 seconds. It answers from your own FAQ, qualifies, books into your calendar, follows up on day 1, 3 and 7, and pings you on WhatsApp.</p><div class="pr">From <b>$1,500</b> setup + $297/mo</div><a href="#contact" data-plan="AI Lead Responder">Get a lead test →</a></div>
     <div class="svc reveal"><div class="ic">☎</div><h3>AI Receptionist</h3><p>A natural-sounding AI voice answers your phone 24/7, books appointments, handles FAQs and texts you a summary of every call. No more missed calls after hours.</p><div class="pr">From <b>$297</b>/mo · 14-day trial</div><a href="#contact" data-plan="AI Receptionist">Hear a demo →</a></div>
-    <div class="svc reveal"><div class="ic">▶</div><h3>AI Content Engine</h3><p>Your long videos and podcasts turned into 30 hand-finished Shorts, Reels and TikToks a month, with hooks, captions and posting. AI finds the moments, editors make them good.</p><div class="pr"><b>$999</b>/mo · 30 clips</div><a href="#content">See the work →</a></div>
-        <div class="svc reveal"><div class="ic">◆</div><h3>Agents on top</h3><p>A DM agent that replies in your voice, a sales-call coach that scores every call, an email agent for your newsletter, an ads manager that replaces your agency, and reporting that writes itself.</p><div class="pr">From <b>$1,000</b> setup each</div><a href="#contact" data-plan="Custom AI system">Tell us the job →</a></div>
+    <div class="svc reveal"><div class="ic">▶</div><h3>AI Content Engine</h3><p>Your long videos and podcasts turned into 30 hand-finished Shorts, Reels and TikToks a month, with hooks, captions and posting. AI finds the moments, a human editor makes them good.</p><div class="pr"><b>$999</b>/mo · 30 clips</div><a href="#content">See the work →</a></div>
+        <div class="svc reveal"><div class="ic">◆</div><h3>Single agents</h3><p>A DM agent that replies in your voice, a sales-call coach that scores every call, an email agent for your newsletter, an ads manager that replaces your agency, and reporting that writes itself.</p><div class="pr">From <b>$1,000</b> setup + $197/mo each</div><a href="#contact" data-plan="Custom AI system">Tell us the job →</a></div>
     <div class="svc reveal"><div class="ic">↗</div><h3>Growth Partner</h3><p>After your first system is live, we keep it running, improve it every month and add a new automation each month. Your business keeps compounding.</p><div class="pr">From <b>$1,500</b>/mo</div><a href="#contact" data-plan="Growth Partner">Talk to us →</a></div>
   </div>
 </div></section>
@@ -338,7 +414,7 @@ nav.open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}nav.
 <section id="content" style="padding-bottom:0"><div class="wrap">
   <div class="kicker mono reveal">AI Content Engine</div>
   <h2 class="reveal">Your long videos, <span class="serif">compounding</span> into daily short-form.</h2>
-  <p class="lead reveal" style="color:var(--mute);max-width:640px;margin-top:16px">For creators, coaches and founders who film. AI scans every minute for the moments; our editors turn them into clips a stranger can't scroll past.</p>
+  <p class="lead reveal" style="color:var(--mute);max-width:640px;margin-top:16px">For creators, coaches and founders who film. AI scans every minute for the moments; a human editor turns them into clips a stranger can't scroll past.</p>
 </div></section>
 
 <section id="onevideo" style="padding-top:40px"><div class="wrap">
@@ -378,19 +454,43 @@ nav.open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}nav.
 
 <section id="pricing" style="padding-top:20px"><div class="wrap">
   <div class="kicker mono reveal">Pricing</div>
-  <h2 class="reveal">Start free. <span class="serif">Pay for what makes you money.</span></h2>
-  <div class="prices">
-    <div class="price reveal"><h3>AI Growth Scan</h3><div class="amt">$0</div><div class="per">Recorded video or 20-min call</div>
-      <ul><li>We test your reply time as a real lead</li><li>Where leads and hours leak</li><li>3 automations with fixed prices</li><li>Yours to keep, no obligation</li></ul>
-      <a class="btn ghost" href="#contact" data-plan="Free AI Growth Scan">Get the free scan</a></div>
+  <h2 class="reveal">Start with one system. <span class="serif">Add the next when it pays.</span></h2>
+  <p class="sub reveal">Each service is sold on its own. Nobody needs all of them, and the free scan shows which one to do first.</p>
+  <div class="scanrow reveal"><div><b>AI Growth Scan: <em>free</em></b><p>We test how fast you answer a new lead, find where hours leak, and give you 3 automations with fixed prices. Yours to keep.</p></div><a class="btn" href="#contact" data-plan="Free AI Growth Scan">Get the free scan</a></div>
+  <div class="prices two">
     <div class="price best reveal"><h3>AI Team OS</h3><div class="amt">$2,500<small> setup</small></div><div class="per">+ $500/mo care · live in 14 days</div>
-      <ul><li>Your team's shared AI brain in your own private GitHub</li><li>A playbook + skill for every recurring task</li><li>One front door in Slack, works with Claude or ChatGPT</li><li>Weekly results review, rules improve every week</li></ul>
+      <ul><li>Your team's shared AI brain in your own private GitHub</li><li>A playbook and skill for every recurring task</li><li>One front door in Slack, works with Claude or ChatGPT</li><li>Weekly results review, the playbooks keep improving</li></ul>
       <a class="btn" href="#contact" data-plan="AI Team OS">Get started</a></div>
-    <div class="price reveal"><h3>AI Content Engine</h3><div class="amt">$999<small>/mo</small></div><div class="per">30 clips · 1 a day · 1-week free trial</div>
-      <ul><li>30 hand-finished clips a month</li><li>TikTok, Reels and Shorts</li><li>Hooks, captions, cover frames</li><li>Posting + weekly report</li></ul>
+    <div class="price reveal"><h3>AI Content Engine</h3><div class="amt">$999<small>/mo</small></div><div class="per">30 clips · 1 a day · first week free</div>
+      <ul><li>30 hand-finished clips from your long videos</li><li>TikTok, Reels and Shorts</li><li>Hooks, captions, cover frames</li><li>Posting and a weekly report</li></ul>
       <a class="btn ghost" href="#contact" data-plan="AI Content Engine — free week">Start the free week</a></div>
   </div>
-  <p class="note" style="text-align:center;margin-top:22px"><b style="color:var(--acc)">Founding offer:</b> our first 3 clients get 50% off setup and a 30-day money-back guarantee, in exchange for an honest case study. <a href="#contact" data-plan="AI Team OS">Claim a spot.</a><br>Monthly plans, cancel with 2 weeks' notice. Tool costs (AI, phone minutes) at cost, no markup.</p>
+  <h3 class="subh reveal">Need just one job done?</h3>
+  <div class="minis">
+    <div class="mini reveal"><h3>AI Lead Responder</h3><div class="amt"><small>from </small>$1,500</div><div class="per">setup + $297/mo</div><p>Answers every new lead in under a minute, follows up and books the call.</p><a href="#contact" data-plan="AI Lead Responder">Get a lead test →</a></div>
+    <div class="mini reveal"><h3>AI Receptionist</h3><div class="amt"><small>from </small>$297<small>/mo</small></div><div class="per">14-day trial</div><p>Answers your phone day and night, books appointments and texts you a summary.</p><a href="#contact" data-plan="AI Receptionist">Hear a demo →</a></div>
+    <div class="mini reveal"><h3>Single agents</h3><div class="amt"><small>from </small>$1,000</div><div class="per">setup + from $197/mo each</div><p>One agent for one job: DMs, sales-call coach, newsletter, ads or reports.</p><a href="#contact" data-plan="Agents on top">Tell us the job →</a></div>
+    <div class="mini reveal"><h3>Growth Partner</h3><div class="amt"><small>from </small>$1,500<small>/mo</small></div><div class="per">after your first system is live</div><p>We run everything for you, improve it and add one new automation a month.</p><a href="#contact" data-plan="Growth Partner">Talk to us →</a></div>
+  </div>
+  <div class="found reveal"><b>Founding offer:</b> our first 3 clients get 50% off setup and a 30-day money-back guarantee, in exchange for an honest case study. <a href="#contact" data-plan="AI Team OS">Claim a spot</a></div>
+  <p class="note">Prices in USD. Monthly plans, cancel with 2 weeks' notice. Tool costs (AI, phone minutes) at cost, no markup.</p>
+</div></section>
+
+<section id="founder"><div class="wrap">
+  <div class="story">
+    <div class="kicker mono reveal">Founder</div>
+    <h2 class="reveal">I run my own agency <span class="serif">on what I sell.</span></h2>
+    <p class="reveal">I started as a video editor, cutting clips by hand in After Effects. Then I began building with AI: first a receptionist that answers the phone, then a system that replies to new leads, then a coach that scores sales calls.</p>
+    <p class="reveal">Today Compound itself runs this way. AI does the repetitive work from written playbooks, and I check what goes out. That is the same setup I build for you.</p>
+    <p class="reveal">You work with me directly. And if AI isn't the right fix for your problem, I'll tell you.</p>
+    <div class="sign reveal"><span class="serif">Miky</span><span>Founder, Compound<br>North Macedonia, working worldwide</span></div>
+  </div>
+  <div class="mine reveal"><h3>How Compound runs every day</h3><ul>
+    <li><i>1</i><span><b>Every repeating task has a playbook</b>Steps, examples and what "done" means.</span></li>
+    <li><i>2</i><span><b>AI does the work and checks it</b>Names, facts and prices are checked before use.</span></li>
+    <li><i>3</i><span><b>I approve replies to people</b>Conversations stay human.</span></li>
+    <li><i>4</i><span><b>Results land in Slack</b>What we learn goes back into the playbook.</span></li>
+  </ul></div>
 </div></section>
 
 <section id="faq" style="padding-top:40px"><div class="wrap">
@@ -399,12 +499,13 @@ nav.open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}nav.
   <div class="faq">
     <details><summary>What does "AI implementation" actually mean?</summary><p>We connect AI to the tools you already use (website forms, Instagram, email, calendar, phone, CRM) so the repetitive work happens on its own: replying, qualifying, booking, following up, reporting. You don't learn any software. We build it, test it and run it.</p></details>
     <details><summary>What is the AI Team OS?</summary><p>Most teams start with AI one person at a time, and soon everyone has a different setup and different quality. We build one foundation: a private GitHub folder with a map of your business, one playbook and skill per task, quality checks and a definition of done. Everyone's AI goes through the same front door (Slack), so the work comes out the same, whoever asks. It works with Claude, ChatGPT or Codex, and you own it.</p></details>
+    <details><summary>Do I need all of the services?</summary><p>No. Each one is sold on its own, and most businesses should start with one. AI Team OS is the base for teams. Lead Responder, Receptionist, Content Engine and single agents can run without it, or be added to it later.</p></details>
     <details><summary>Will it sound like a robot?</summary><p>No. It's trained on your FAQ, prices and tone, and we test it with dozens of fake leads before launch. Anything it's unsure about goes straight to you instead of being guessed.</p></details>
     <details><summary>Do you need my passwords?</summary><p>No. You invite us as a user on your own accounts (Google, Meta, your CRM), and you can remove us any time. Everything is built on your accounts, so you own it.</p></details>
     <details><summary>What's in the free AI Growth Scan?</summary><p>We send an enquiry to your business the way a new customer would, time the reply, and record a short video showing where leads and hours leak plus 3 automations we'd build, each with a fixed price. You keep it even if you never hire us.</p></details>
     <details><summary>How long does it take and what does it cost to run?</summary><p>Most systems are live in 14 days. The monthly fee covers hosting, monitoring and improvements; AI and phone-minute costs are passed on at cost, usually a few dollars to a few tens of dollars a month.</p></details>
     <details><summary>What about my customers' data?</summary><p>It stays in your accounts. We follow GDPR and only use the data to run your system. See our <a href="privacy.html">Privacy Policy</a>.</p></details>
-    <details><summary>Is the Content Engine edited by AI?</summary><p>AI finds the moments and drafts the captions; real editors do every cut, caption and graphic by hand in After Effects and check it before it goes out.</p></details>
+    <details><summary>Is the Content Engine edited by AI?</summary><p>AI finds the moments and drafts the captions; a human editor finishes the cuts, captions and graphics in After Effects and checks every clip before it goes out.</p></details>
   </div>
 </div></section>
 
@@ -419,7 +520,7 @@ nav.open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}nav.
       <label>Email<input name="entry.1579793498" type="email" required autocomplete="email" placeholder="you@business.com"></label>
     </div>
     <label>Business website, Instagram or channel<input name="entry.1289384826" required placeholder="yourbusiness.com or @yourbusiness"></label>
-    <label>What are you interested in?<select name="entry.973173280" id="plan"><option>Free AI Growth Scan</option><option>AI Team OS</option><option>AI Lead Responder</option><option>AI Receptionist</option><option>AI Content Engine — free week</option><option>Agents on top</option><option>Custom AI system</option><option>Growth Partner</option><option>Just a question</option></select></label>
+    <label>What are you interested in?<select name="entry.973173280" id="plan"><option>Free AI Growth Scan</option><option>AI Team OS</option><option>AI Lead Responder</option><option>AI Receptionist</option><option>AI Content Engine — free week</option><option value="Agents on top">Single agents</option><option>Custom AI system</option><option>Growth Partner</option><option>Just a question</option></select></label>
     <label><span>What eats most of your time right now? <em>(optional)</em></span><textarea name="entry.1955027330" rows="4" placeholder="e.g. replying to DMs at night, chasing leads, posting content, admin emails…"></textarea></label>
     <label class="chk"><input type="checkbox" name="agree" required><span>I agree to the <a href="privacy.html" target="_blank">Privacy Policy</a>.</span></label>
     <button class="btn" type="submit" id="csend">Send →</button>
@@ -479,14 +580,14 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 // plan buttons preset the form
-document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{const o=[...document.querySelectorAll('#plan option')].find(o=>o.text===a.dataset.plan);if(o)document.getElementById('plan').value=o.text;setTimeout(()=>document.querySelector('#cform input[name=name]').focus({preventScroll:true}),600)}));
+document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{const o=[...document.querySelectorAll('#plan option')].find(o=>o.value===a.dataset.plan);if(o)document.getElementById('plan').value=o.value;setTimeout(()=>document.querySelector('#cform input[autocomplete=name]').focus({preventScroll:true}),600)}));
 // mobile menu
 const nv=document.querySelector('nav'),bg=document.querySelector('.burger');
 bg.onclick=()=>{nv.classList.toggle('open');bg.setAttribute('aria-expanded',nv.classList.contains('open'))};
 document.querySelectorAll('.links a').forEach(a=>a.onclick=()=>nv.classList.remove('open'));
 // sticky mobile CTA + back to top
 const mc=document.querySelector('.mcta'),tt=document.querySelector('.totop'),ct=document.getElementById('contact');
-addEventListener('scroll',()=>{const y=scrollY,r=ct.getBoundingClientRect();mc.classList.toggle('on',y>600&&r.top>innerHeight);tt.classList.toggle('on',y>1200)},{passive:true});
+addEventListener('scroll',()=>{const y=scrollY,r=ct.getBoundingClientRect();const o=document.getElementById('team').getBoundingClientRect();mc.classList.toggle('on',y>600&&r.top>innerHeight&&!(o.top<200&&o.bottom>innerHeight*.7));tt.classList.toggle('on',y>1200)},{passive:true});
 tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 // contact form → Google Forms (no-cors)
 const cf=document.getElementById('cform'),fm=document.getElementById('fmsg'),cs=document.getElementById('csend');
@@ -504,6 +605,33 @@ cf.querySelectorAll('input,select,textarea').forEach(i=>i.addEventListener('inpu
 
 document.querySelectorAll('.ov').forEach(o=>o.querySelectorAll('.tl i').forEach((m,i)=>m.style.transitionDelay=(.3+parseFloat(m.style.left)/100*2.2)+'s'));
 document.querySelectorAll('.ov-out').forEach(p=>p.addEventListener('click',()=>openLB(p.dataset.v,p.dataset.cap)));
+
+// ---- 2027-01 upgrade ----
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// headings appear word by word
+document.querySelectorAll('h2.reveal').forEach(h=>{let i=0;const go=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.append(' ');else{const w=document.createElement('span');w.className='w';w.style.setProperty('--i',i++);w.textContent=t;f.append(w)}});c.replaceWith(f)}else go(c)});go(h)});
+// hero examples
+const FX=[["New lead · website form",[["in","Hi, do you have anything free on Saturday? Need a quote for 3 rooms.","Fri 23:47"],["out","Hi Sara! Yes, Saturday 10:00 or 14:30 are open. Which time suits you?","Fri 23:47 · AI reply"],["in","14:30 please","Fri 23:49"],["sys","<b>→ Booked</b> · owner notified · reminder set"]]],
+["Slack · #content",[["in","@compound write this week's newsletter from Tuesday's video","Anna, writer"],["out","Draft is ready. I used the newsletter playbook: one story, one lesson, one link.","Checked against 5 past issues"],["in","Can you make the opening shorter?","Mark, owner"],["sys","<b>→ Updated</b> · rule saved to the playbook"]]],
+["Content Engine · new upload",[["in","New video: 48 minutes","Uploaded to Drive"],["out","I found 12 strong moments. The best one starts at 07:59.","Full video scanned"],["out","First clips are cut and captioned, ready for your editor's final check.","Hooks written"],["sys","<b>→ Scheduled</b> · one clip a day"]]]];
+const fm2=document.getElementById('fm'),ft=document.getElementById('ft'),tb=[...document.querySelectorAll('.ftabs button')];let fi=0,tm;
+function show(n){fi=n;clearTimeout(tm);tb.forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-selected',i===n)});ft.textContent=FX[n][0];
+ fm2.innerHTML=FX[n][1].map(([c,t,x],i)=>`<div class="msg ${c}" style="animation-delay:${.25+i*1.15}s">${t}${x?`<small>${x}</small>`:''}</div>`).join('');
+ if(!calm)tm=setTimeout(()=>show((n+1)%FX.length),9000)}
+tb.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+// team scene follows the scroll
+const os=document.getElementById('team'),st=os.querySelector('.stage'),nd=[...st.querySelectorAll('.nd')],ln=[...st.querySelectorAll('line')],cp=[...os.querySelectorAll('.cap')],dt=[...os.querySelectorAll('.dots i')],hb=st.querySelector('.hub'),br=document.querySelector('.bar');
+const A=[[24,13,-7],[80,20,6],[16,55,5],[86,66,-6],[42,88,4]],B=[[50,9,0],[85,36,0],[74,89,0],[26,89,0],[15,36,0]];
+if(innerWidth<=900){A[2][0]=14;B[1][1]=B[4][1]=27}
+const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function scene(){const H=document.documentElement;br.style.transform=`scaleX(${scrollY/Math.max(1,H.scrollHeight-innerHeight)})`;
+ const q=os.getBoundingClientRect(),p=calm?1:cl(-q.top/Math.max(1,q.height-innerHeight)),h=ez(cl((p-.2)/.25)),m=ez(cl((p-.45)/.3));
+ hb.style.transform=`scale(${.6+.4*h})`;hb.style.opacity=h;
+ nd.forEach((n,i)=>{const k=j=>A[i][j]+(B[i][j]-A[i][j])*m,x=k(0),y=k(1);n.style.left=x+'%';n.style.top=y+'%';n.style.transform=`rotate(${k(2)}deg)`;const l=ln[i],d=cl((m-.3)/.7);l.setAttribute('x2',50+(x-50)*d);l.setAttribute('y2',50+(y-50)*d);l.style.opacity=d*.55});
+ st.classList.toggle('sync',m>.85);const c=p<.28?0:p<.66?1:2;cp.forEach((e,i)=>{e.classList.toggle('on',i===c);e.setAttribute('aria-hidden',i!==c)});dt.forEach((e,i)=>e.classList.toggle('on',i<=c))}
+let tk=false;const rq=()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;scene()})}};addEventListener('scroll',rq,{passive:true});addEventListener('resize',rq);scene();
+// soft light follows the pointer on cards
+document.querySelectorAll('.svc,.mini').forEach(c=>c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-b.left+'px');c.style.setProperty('--my',e.clientY-b.top+'px')}));
 </script>
 </body>
 </html>
